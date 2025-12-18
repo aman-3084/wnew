@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manali – Wanderlust</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f9fafb;color:#1f2937;overflow-x:hidden}
+
+/* NAVBAR (SAME AS INDEX) */
+header{
+  position:fixed;top:0;width:100%;z-index:1000;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(14px)
+}
+.nav{
+  max-width:1200px;margin:auto;padding:18px;
+  display:flex;justify-content:space-between;align-items:center
+}
+.logo{font-size:30px;font-weight:900;color:#059669}
+.nav a{
+  margin-left:20px;text-decoration:none;
+  font-weight:600;color:#374151;position:relative
+}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:-6px;
+  width:0;height:2px;background:#059669;
+  transition:.4s
+}
+.nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url("https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg")
+    center/cover fixed;
+  display:flex;align-items:center;
+  padding-left:10%;
+  color:white
+}
+.hero h1{
+  font-size:80px;
+  line-height:1.05;
+  animation:slideUp 1.3s
+}
+.hero p{
+  font-size:24px;
+  max-width:520px;
+  margin-top:25px;
+  opacity:.9
+}
+
+/* GENERAL SECTION */
+.section{
+  max-width:1200px;
+  margin:auto;
+  padding:140px 20px
+}
+.section-title{
+  font-size:52px;
+  margin-bottom:70px;
+  position:relative
+}
+.section-title::after{
+  content:"";
+  width:90px;height:4px;
+  background:#059669;
+  display:block;margin-top:20px
+}
+
+/* INTRO STORY */
+.story{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:80px;
+  align-items:center;
+  opacity:0;transform:translateY(80px);
+  transition:1.2s
+}
+.story.show{opacity:1;transform:none}
+.story img{
+  width:100%;height:480px;
+  object-fit:cover;
+  border-radius:60px;
+  transition:1s
+}
+.story:hover img{transform:scale(1.06)}
+.story p{
+  font-size:21px;
+  line-height:2;
+  color:#6b7280
+}
+
+/* FULL BLEED QUOTE */
+.quote{
+  padding:180px 10%;
+  background:#0f172a;
+  color:white;
+  font-size:42px;
+  line-height:1.4;
+  font-weight:800
+}
+
+/* EXPERIENCE FLOW */
+.flow{
+  display:flex;
+  flex-direction:column;
+  gap:160px
+}
+.flow-item{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:80px;
+  align-items:center;
+  opacity:0;transform:translateY(80px);
+  transition:1.2s
+}
+.flow-item.show{opacity:1;transform:none}
+.flow-item:nth-child(even){
+  grid-template-columns:1.1fr .9fr
+}
+.flow-item:nth-child(even) img{order:2}
+.flow-item img{
+  width:100%;height:440px;
+  object-fit:cover;
+  border-radius:70px;
+  transition:1s
+}
+.flow-item:hover img{transform:scale(1.08)}
+.flow-item h3{
+  font-size:44px;
+  margin-bottom:20px
+}
+.flow-item p{
+  font-size:21px;
+  line-height:1.9;
+  color:#4b5563
+}
+
+/* SCROLLING GALLERY */
+.horizontal{
+  display:flex;
+  gap:60px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:30px
+}
+.horizontal::-webkit-scrollbar{display:none}
+.h-img{
+  min-width:520px;
+  height:340px;
+  scroll-snap-align:center;
+  overflow:hidden;
+  border-radius:60px
+}
+.h-img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:1s
+}
+.h-img:hover img{transform:scale(1.1)}
+
+/* FINAL CTA */
+.final{
+  padding:180px 10%;
+  background:
+    linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+    url("https://images.pexels.com/photos/2437296/pexels-photo-2437296.jpeg")
+    center/cover fixed;
+  color:white
+}
+.final h2{
+  font-size:60px;
+  max-width:700px
+}
+.final p{
+  font-size:22px;
+  margin-top:30px;
+  max-width:600px
+}
+.final a{
+  display:inline-block;
+  margin-top:50px;
+  padding:18px 56px;
+  border-radius:50px;
+  background:#059669;
+  color:white;
+  font-weight:900;
+  text-decoration:none;
+  transition:.4s
+}
+.final a:hover{transform:scale(1.1)}
+
+footer{
+  background:#020617;
+  color:#cbd5e1;
+  padding:45px;
+  text-align:center
+}
+
+/* ANIMATIONS */
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(70px)}
+  to{opacity:1;transform:none}
+}
+
+@media(max-width:900px){
+  .hero{padding:0 20px;text-align:center}
+  .story,.flow-item{grid-template-columns:1fr}
+  .flow-item img{order:0}
+  .section-title{font-size:40px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Wanderlust</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="manali.html">Manali</a>
+      <a href="himachal.html">Himachal</a>
+      <a href="uttarakhand.html">Uttarakhand</a>
+      <a href="maps.html">Maps</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Manali</h1>
+    <p>
+      A place where snow-covered mountains,
+      pine forests and adventure meet silence.
+    </p>
+  </div>
+</section>
+
+<section class="section story">
+  <img src="https://images.pexels.com/photos/2437296/pexels-photo-2437296.jpeg">
+  <p>
+    Manali is not just a destination — it is a feeling.
+    From the moment you enter the valley,
+    the air feels lighter, the noise fades away,
+    and every turn opens into a postcard view.
+    <br><br>
+    Whether it’s your first mountain trip or your tenth,
+    Manali has a way of making you slow down and look up.
+  </p>
+</section>
+
+<section class="quote">
+  “In Manali, the mountains don’t impress you —  
+  they quietly change you.”
+</section>
+
+<section class="section">
+  <h2 class="section-title">Experiences That Define Manali</h2>
+
+  <div class="flow">
+    <div class="flow-item">
+      <img src="https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg">
+      <div>
+        <h3>Solang Valley Adventures</h3>
+        <p>
+          Skiing, paragliding and snow activities surrounded
+          by towering Himalayan peaks make Solang Valley
+          the heart of adventure in Manali.
+        </p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <img src="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg">
+      <div>
+        <h3>Old Manali Evenings</h3>
+        <p>
+          Wooden cafés, live music and slow conversations
+          by the river create a vibe that keeps travelers
+          coming back again and again.
+        </p>
+      </div>
+    </div>
+
+    <div class="flow-item">
+      <img src="https://images.pexels.com/photos/753626/pexels-photo-753626.jpeg">
+      <div>
+        <h3>Atal Tunnel Drives</h3>
+        <p>
+          One of the world’s highest highway tunnels,
+          opening dramatic landscapes and unforgettable
+          road journeys.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Moments From the Mountains</h2>
+  <div class="horizontal">
+    <div class="h-img"><img src="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg"></div>
+    <div class="h-img"><img src="https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg"></div>
+    <div class="h-img"><img src="https://images.pexels.com/photos/2437296/pexels-photo-2437296.jpeg"></div>
+  </div>
+</section>
+
+<section class="final">
+  <h2>Let the Mountains Plan Your Next Escape</h2>
+  <p>
+    From adventure-filled itineraries to peaceful retreats,
+    we design Manali trips that feel personal, effortless
+    and unforgettable.
+  </p>
+  <a href="contact.html">Plan My Manali Trip</a>
+</section>
+
+<footer>© 2025 Wanderlust Tours & Travels</footer>
+
+<script>
+const reveal=()=>{
+  document.querySelectorAll(".story,.flow-item").forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight - 120){
+      el.classList.add("show")
+    }
+  })
+}
+window.addEventListener("scroll",reveal)
+reveal()
+</script>
+
+</body>
+</html>

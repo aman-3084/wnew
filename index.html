@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wanderlust – Cinematic Himalayan Journeys</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(circle at top,#f8fafc,#ecfeff,#e0f2fe);
+  color:#1f2937;
+  overflow-x:hidden
+}
+
+/* ================= NAVBAR ================= */
+header{
+  position:fixed;top:0;width:100%;z-index:1000;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(16px)
+}
+.nav{
+  max-width:1300px;margin:auto;
+  padding:20px;
+  display:flex;justify-content:space-between;align-items:center
+}
+.logo{font-size:32px;font-weight:900;color:#059669}
+.nav a{
+  margin-left:22px;text-decoration:none;
+  font-weight:600;color:#374151;position:relative
+}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:-6px;
+  width:0;height:2px;background:#059669;transition:.4s
+}
+.nav a:hover::after{width:100%}
+
+/* ================= HERO ================= */
+.hero{
+  height:120vh;
+  background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.pexels.com/photos/1365425/pexels-photo-1365425.jpeg")
+    center/cover fixed;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;color:white;
+  position:relative
+}
+.hero::after{
+  content:"";position:absolute;bottom:0;left:0;
+  width:100%;height:240px;
+  background:linear-gradient(to bottom,transparent,#ecfeff)
+}
+.hero h1{
+  font-size:92px;
+  letter-spacing:4px;
+  animation:heroIn 2s
+}
+.hero p{
+  font-size:30px;
+  margin-top:25px;
+  opacity:.95;
+  animation:heroIn 2.6s
+}
+.hero a{
+  display:inline-block;
+  margin-top:55px;
+  padding:20px 80px;
+  background:#059669;
+  color:white;
+  font-weight:900;
+  border-radius:90px;
+  text-decoration:none;
+  transition:.4s
+}
+.hero a:hover{transform:scale(1.15)}
+
+@keyframes heroIn{
+  from{opacity:0;transform:translateY(90px)}
+  to{opacity:1;transform:none}
+}
+
+/* ================= SECTIONS ================= */
+.section{
+  max-width:1200px;
+  margin:auto;
+  padding:200px 20px
+}
+
+/* ================= STORY ================= */
+.story span{
+  display:block;
+  font-size:28px;
+  line-height:2.2;
+  color:#475569;
+  opacity:0;
+  transform:translateY(60px);
+  transition:1.3s
+}
+.story.show span{opacity:1;transform:none}
+.story span:nth-child(2){transition-delay:.3s}
+.story span:nth-child(3){transition-delay:.6s}
+
+/* ================= FLOAT IMAGE ================= */
+.float-image{
+  margin:220px auto;
+  height:580px;
+  max-width:1300px;
+  border-radius:90px;
+  overflow:hidden;
+}
+.float-image img{
+  width:100%;height:100%;
+  object-fit:cover;
+  animation:float 10s ease-in-out infinite
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-30px)}
+}
+
+/* ================= CINEMATIC DESTINATIONS ================= */
+.cine{
+  position:relative;
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  overflow:hidden
+}
+.cine-bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  filter:brightness(.55);
+  transform:scale(1.2);
+  transition:3s
+}
+.cine:hover .cine-bg{transform:scale(1.05)}
+.cine-content{
+  position:relative;
+  z-index:2;
+  max-width:720px;
+  color:white;
+  opacity:0;
+  transform:translateY(80px);
+  transition:1.6s
+}
+.cine.show .cine-content{opacity:1;transform:none}
+.cine h2{font-size:72px;margin-bottom:25px}
+.cine p{font-size:26px;line-height:2}
+.cine a{
+  display:inline-block;
+  margin-top:30px;
+  font-weight:900;
+  color:#a7f3d0;
+  text-decoration:none;
+  font-size:20px
+}
+
+/* Backgrounds */
+.manali .cine-bg{
+  background-image:url("https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg")
+}
+.himachal .cine-bg{
+  background-image:url("https://images.pexels.com/photos/962464/pexels-photo-962464.jpeg")
+}
+.uttarakhand .cine-bg{
+  background-image:url("https://images.pexels.com/photos/3593922/pexels-photo-3593922.jpeg")
+}
+
+/* ================= MAP STORY – EXTENDED ================= */
+.map-zone{
+  text-align:center
+}
+.map-zone h2{
+  font-size:68px;
+  margin-bottom:30px
+}
+.map-zone p{
+  font-size:26px;
+  line-height:2;
+  color:#475569;
+  max-width:900px;
+  margin:auto
+}
+
+/* Map + cinematic overlay */
+.map-shell{
+  margin-top:90px;
+  height:560px;
+  border-radius:90px;
+  overflow:hidden;
+  filter:grayscale(40%);
+  position:relative;
+  transition:1.2s
+}
+.map-shell::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center,transparent 40%,rgba(0,0,0,.4));
+  pointer-events:none
+}
+.map-shell:hover{
+  filter:grayscale(0%);
+  transform:scale(1.05)
+}
+.map-shell iframe{
+  width:100%;height:100%;border:none
+}
+
+/* ================= QUOTE ================= */
+.quote{
+  margin:240px auto;
+  max-width:1000px;
+  text-align:center;
+  font-size:40px;
+  font-style:italic;
+  color:#0f766e;
+  opacity:0;
+  transform:scale(.95);
+  transition:1.3s
+}
+.quote.show{opacity:1;transform:scale(1)}
+
+/* ================= CTA ================= */
+.cta{
+  background:linear-gradient(135deg,#020617,#0f766e);
+  color:white;
+  padding:180px 20px;
+  border-radius:120px;
+  text-align:center;
+  margin-bottom:200px
+}
+.cta h2{font-size:62px}
+.cta p{font-size:28px;margin:30px 0}
+.cta a{
+  display:inline-block;
+  padding:22px 90px;
+  background:white;
+  color:#083344;
+  font-weight:900;
+  border-radius:90px;
+  text-decoration:none;
+  transition:.4s
+}
+.cta a:hover{transform:scale(1.15)}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#020617;
+  color:#cbd5e1;
+  padding:55px;
+  text-align:center
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Wanderlust</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="manali.html">Manali</a>
+      <a href="himachal.html">Himachal</a>
+      <a href="uttarakhand.html">Uttarakhand</a>
+      <a href="maps.html">Maps</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Wanderlust</h1>
+    <p>Cinematic journeys through the Himalayas</p>
+    <a href="#story">Enter the Journey</a>
+  </div>
+</section>
+
+<section id="story" class="section story">
+  <span>Travel is not about destinations.</span>
+  <span>It is about moments that change you.</span>
+  <span>Wanderlust crafts journeys worth remembering.</span>
+</section>
+
+<div class="float-image">
+  <img src="https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg">
+</div>
+
+<section class="section cine manali">
+  <div class="cine-bg"></div>
+  <div class="cine-content">
+    <h2>Manali</h2>
+    <p>Snow adventures, alpine cafés, and pure mountain energy.</p>
+    <a href="manali.html">Explore Manali →</a>
+  </div>
+</section>
+
+<section class="section cine himachal">
+  <div class="cine-bg"></div>
+  <div class="cine-content">
+    <h2>Himachal Pradesh</h2>
+    <p>Monasteries, valleys, rivers and the slow beauty of the hills.</p>
+    <a href="himachal.html">Explore Himachal →</a>
+  </div>
+</section>
+
+<section class="section cine uttarakhand">
+  <div class="cine-bg"></div>
+  <div class="cine-content">
+    <h2>Uttarakhand</h2>
+    <p>Sacred rivers, divine paths and Himalayan silence.</p>
+    <a href="uttarakhand.html">Explore Uttarakhand →</a>
+  </div>
+</section>
+
+<section class="section map-zone">
+  <h2>The Journey Map</h2>
+  <p>See where your story begins before you arrive.</p>
+  <div class="map-shell">
+    <iframe src="https://www.google.com/maps?q=Himalayas&output=embed"></iframe>
+  </div>
+</section>
+
+<div class="quote">
+  “Not all those who wander are lost.”
+</div>
+
+<section class="section cta">
+  <h2>Your Journey Starts Here</h2>
+  <p>Crafted with care. Designed for wonder.</p>
+  <a href="contact.html">Plan My Trip</a>
+</section>
+
+<footer>© 2025 Wanderlust Tours & Travels</footer>
+
+<script>
+/* Reveal animations */
+const reveal=()=>{
+  document.querySelectorAll(".story,.cine,.quote").forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-120){
+      el.classList.add("show")
+    }
+  })
+}
+window.addEventListener("scroll",reveal)
+reveal()
+</script>
+
+</body>
+</html>

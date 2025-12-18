@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact – Wanderlust</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(#f8fafc,#f1f5f9,#e0f2fe);
+  color:#1f2937;
+  overflow-x:hidden
+}
+
+/* NAVBAR – SAME AS INDEX / HIMACHAL */
+header{
+  position:fixed;top:0;width:100%;z-index:1000;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(14px)
+}
+.nav{
+  max-width:1200px;margin:auto;padding:18px;
+  display:flex;justify-content:space-between;align-items:center
+}
+.logo{font-size:30px;font-weight:900;color:#059669}
+.nav a{
+  margin-left:20px;text-decoration:none;
+  font-weight:600;color:#374151;
+  position:relative
+}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:-6px;
+  width:0;height:2px;background:#059669;
+  transition:.4s
+}
+.nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{
+  height:90vh;
+  background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+    url("https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg")
+    center/cover fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white
+}
+.hero h1{
+  font-size:70px;
+  letter-spacing:2px;
+  animation:fadeUp 1.5s
+}
+.hero p{
+  font-size:24px;
+  margin-top:18px;
+  opacity:.9;
+  animation:fadeUp 2s
+}
+
+/* SECTION */
+.section{
+  max-width:1100px;
+  margin:auto;
+  padding:160px 20px
+}
+
+/* INTRO TEXT */
+.intro{
+  font-size:26px;
+  line-height:2;
+  color:#475569;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1.2s
+}
+.intro.show{opacity:1;transform:none}
+
+/* CONTACT FLOW */
+.contact-flow{
+  margin-top:160px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:120px;
+  align-items:center
+}
+
+/* LEFT TEXT */
+.contact-text{
+  opacity:0;
+  transform:translateY(50px);
+  transition:1.2s
+}
+.contact-text.show{opacity:1;transform:none}
+.contact-text h2{
+  font-size:48px;
+  margin-bottom:25px
+}
+.contact-text p{
+  font-size:22px;
+  line-height:2;
+  color:#475569
+}
+
+/* FORM */
+.form{
+  opacity:0;
+  transform:translateY(50px);
+  transition:1.2s
+}
+.form.show{opacity:1;transform:none}
+
+.field{
+  position:relative;
+  margin-bottom:40px
+}
+.field input,
+.field textarea{
+  width:100%;
+  padding:18px 16px;
+  border:none;
+  border-bottom:2px solid #94a3b8;
+  background:transparent;
+  font-size:18px;
+  outline:none;
+  color:#1f2937;
+  transition:.4s
+}
+.field label{
+  position:absolute;
+  left:16px;
+  top:18px;
+  color:#64748b;
+  font-size:16px;
+  pointer-events:none;
+  transition:.4s
+}
+.field input:focus,
+.field textarea:focus{
+  border-color:#059669
+}
+.field input:focus + label,
+.field textarea:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:not(:placeholder-shown) + label{
+  top:-14px;
+  font-size:14px;
+  color:#059669
+}
+
+button{
+  margin-top:20px;
+  padding:18px 60px;
+  background:#059669;
+  color:white;
+  font-weight:900;
+  font-size:18px;
+  border:none;
+  border-radius:60px;
+  cursor:pointer;
+  transition:.4s
+}
+button:hover{transform:scale(1.08)}
+
+/* EXPERIENCE NOTE */
+.note{
+  margin-top:180px;
+  text-align:center;
+  font-size:28px;
+  font-style:italic;
+  color:#0f766e;
+  opacity:0;
+  transform:scale(.95);
+  transition:1.2s
+}
+.note.show{opacity:1;transform:scale(1)}
+
+/* FOOTER */
+footer{
+  background:#0f172a;
+  color:#cbd5e1;
+  padding:45px;
+  text-align:center
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(60px)}
+  to{opacity:1;transform:none}
+}
+
+@media(max-width:900px){
+  .contact-flow{grid-template-columns:1fr}
+  .hero h1{font-size:52px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Wanderlust</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="manali.html">Manali</a>
+      <a href="himachal.html">Himachal</a>
+      <a href="uttarakhand.html">Uttarakhand</a>
+      <a href="maps.html">Maps</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Let’s Begin the Journey</h1>
+    <p>Your mountains are waiting</p>
+  </div>
+</section>
+
+<section class="section intro">
+  Every journey starts with a conversation.  
+  Tell us where you want to go, and we’ll take care of the rest —
+  thoughtfully, beautifully, and with complete transparency.
+</section>
+
+<section class="section contact-flow">
+  <div class="contact-text">
+    <h2>Plan With Confidence</h2>
+    <p>
+      Whether you are seeking adventure, peace, or a spiritual escape,
+      our team will craft an experience that feels personal,
+      comfortable, and unforgettable.
+    </p>
+  </div>
+
+  <form class="form">
+    <div class="field">
+      <input type="text" required placeholder=" ">
+      <label>Your Name</label>
+    </div>
+    <div class="field">
+      <input type="email" required placeholder=" ">
+      <label>Email Address</label>
+    </div>
+    <div class="field">
+      <textarea rows="4" required placeholder=" "></textarea>
+      <label>Your Travel Idea</label>
+    </div>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<div class="section note">
+  “Great journeys begin with simple messages.”
+</div>
+
+<footer>© 2025 Wanderlust Tours & Travels</footer>
+
+<script>
+const reveal=()=>{
+  document.querySelectorAll(
+    ".intro,.contact-text,.form,.note"
+  ).forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-120)
+      el.classList.add("show")
+  })
+}
+window.addEventListener("scroll",reveal)
+reveal()
+</script>
+
+</body>
+</html>
